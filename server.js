@@ -21,6 +21,7 @@ app.use((req,res,next)=>{
   res.locals.description='Подберите психолога для онлайн-консультации по теме, опыту и стоимости. Знакомьтесь со специалистами и читайте отзывы о встречах.'
   next()
 })
+require('./auth')(app)
 const page=(view,title,props={})=>(req,res)=>res.render(view,{title,...props})
 app.get('/',page('home','Психолог онлайн — подбор специалиста'))
 app.get('/psychologists',page('catalog','Психологи онлайн'))

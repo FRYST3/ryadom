@@ -1,0 +1,18 @@
+<%- include('parts/top') %>
+<% const reg=current==='/register' %>
+<section class="auth">
+  <div class="art"><img src="/hero.webp" alt=""></div>
+  <div class="formPanel">
+    <h1><%= title %></h1>
+    <p><%= reg?'Уже есть аккаунт?':'Впервые в Рядом?' %> <a class="link" href="<%= reg?'/login':'/register' %>"><%= reg?'Войти':'Зарегистрироваться' %></a></p>
+    <form method="post" action="<%= current %>">
+      <% if(error){ %><p role="alert"><%= error %></p><% } %>
+      <% if(reg){ %><label class="field">Как к вам обращаться?<input name="name" autocomplete="given-name" placeholder="Имя или псевдоним" maxlength="60" required value="<%= name %>"></label><% } %>
+      <label class="field">Электронная почта<input type="email" name="email" placeholder="name@example.com" autocomplete="email" required maxlength="254" value="<%= email %>"></label>
+      <label class="field">Пароль<input name="password" type="password" autocomplete="<%= reg?'new-password':'current-password' %>" minlength="8" maxlength="128" placeholder="От 8 символов" required></label>
+      <% if(reg){ %><label class="consent"><input type="checkbox" name="consent" required><span>Принимаю <a href="/terms" target="_blank">условия использования</a> и соглашаюсь с <a href="/privacy" target="_blank">политикой конфиденциальности</a>.</span></label><% } %>
+      <button class="btn"><%= reg?'Создать аккаунт':'Войти' %> <%- icon('right') %></button>
+    </form>
+  </div>
+</section>
+<%- include('parts/end') %>

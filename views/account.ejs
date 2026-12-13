@@ -1,0 +1,11 @@
+<%- include('parts/top') %>
+<section class="account block">
+  <div class="heading"><h1>Личный кабинет</h1><form action="/logout" method="post"><button class="btn light">Выйти</button></form></div>
+  <div class="identity"><span class="avatar"><%= [...user.name][0].toUpperCase() %></span><div><h3><%= user.name %></h3><p class="muted"><%= user.email %></p></div></div>
+  <div class="dashboard">
+    <div><%- icon('calendar',29) %><h3>Мои встречи</h3><p>Запланированных встреч пока нет. Запись проходит на БрейнБилд.</p><a class="link" href="/psychologists">Выбрать психолога <%- icon('right') %></a></div>
+    <div><%- icon('heart',29) %><h3>Избранное</h3><p>Анкеты, которые вы сохранили в этом браузере.</p><a class="link" href="/favorites">Открыть список <%- icon('right') %></a></div>
+    <div><%- icon('video',29) %><h3>Сообщения и звонки</h3><p>Чаты и видеовстречи в этом кабинете пока недоступны.</p></div>
+  </div>
+</section>
+<%- include('parts/end') %>
