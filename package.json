@@ -8,7 +8,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "photos": "node scripts/photos.js",
-    "prestart": "node scripts/photos.js"
+    "prestart": "node scripts/photos.js",
+    "test:browser": "node tests/browser.js"
   },
   "type": "commonjs",
   "dependencies": {

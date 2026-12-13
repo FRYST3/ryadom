@@ -6,7 +6,7 @@ const {people, themes, reviews} = require('./content')
 const app = express()
 app.set('view engine','ejs')
 app.set('views',path.join(__dirname,'views'))
-app.use(helmet({contentSecurityPolicy:{directives:{'upgrade-insecure-requests':null}},strictTransportSecurity:false,referrerPolicy:{policy:'no-referrer'}}))
+app.use(helmet({contentSecurityPolicy:{directives:{'upgrade-insecure-requests':null}},strictTransportSecurity:false,referrerPolicy:{policy:'same-origin'}}))
 app.use(express.static(path.join(__dirname,'public'),{maxAge:'1h'}))
 app.use(express.urlencoded({extended:false,limit:'8kb'}))
 Object.assign(app.locals,{people,themes,reviews,...require('./guide'),icon:require('./icons'),
