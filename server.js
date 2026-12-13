@@ -43,11 +43,19 @@ app.get('/psychologists/:slug',(req,res,next)=>{
 })
 app.use((req,res)=>res.status(404).render('error',{title:'Страница не найдена'}))
 app.use((err,req,res,next)=>{
-  if(err.status!==413) console.error(err.message)
+  if(err.status!==413) console.error(err.code||err.name)
   res.status(err.status||500).send('Не удалось открыть страницу. Попробуйте ещё раз.')
 })
 if(require.main===module){
   const port=Number(process.env.PORT||3000)
-  app.listen(port,process.env.HOST||'127.0.0.1',()=>console.log('Рядом · http://127.0.0.1:'+port))
+  const db=require('./db')
+  db.init().then(()=>{
+    setInterval(()=>db.cleanup().catch(err=>console.error(err.code)),3600000).unref()
+    app.listen(port,process.env.HOST||'127.0.0.1',()=>console.log('Рядом · MySQL · http://127.0.0.1:'+port))
+  }).catch(async err=>{
+    console.error('Нет подключения к MySQL. Проверьте .env и доступ к базе.',err.code)
+    await db.pool.end()
+    process.exitCode=1
+  })
 }
 module.exports=app

@@ -9,14 +9,16 @@
     "dev": "node --watch server.js",
     "photos": "node scripts/photos.js",
     "prestart": "node scripts/photos.js",
-    "test:browser": "node tests/browser.js"
+    "test:browser": "node tests/browser.js",
+    "db:local": "node scripts/local-mysql.js"
   },
   "type": "commonjs",
   "dependencies": {
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
-    "helmet": "^9.0.0"
+    "helmet": "^9.0.0",
+    "mysql2": "^3.26.6"
   },
   "devDependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

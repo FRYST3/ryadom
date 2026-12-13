@@ -1,11 +1,13 @@
 const assert=require('node:assert/strict')
 const {chromium}=require('playwright')
-process.env.DB_PATH=':memory:'
 process.env.NODE_ENV='test'
 delete process.env.SITE_ORIGIN
+const db=require('../db')
+const email='browser-'+require('node:crypto').randomUUID()+'@example.org'
 const server=require('../server').listen(0,'127.0.0.1',async()=>{
   let browser
   try{
+    await db.init()
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
     const baseURL='http://127.0.0.1:'+server.address().port
     const page=await browser.newPage({baseURL})
@@ -69,7 +71,7 @@ const server=require('../server').listen(0,'127.0.0.1',async()=>{
     await page.fill('input[name=name]','Тест')
     await page.waitForFunction(()=>getComputedStyle(document.activeElement).borderColor==='rgb(205, 49, 93)')
     assert.equal(await page.locator('[name=name]').evaluate(e=>getComputedStyle(e).outlineStyle),'none')
-    await page.fill('input[name=email]','demo@example.org')
+    await page.fill('input[name=email]',email)
     await page.fill('input[name=password]','testing1234')
     await page.check('[name=consent]')
     await page.click('form .btn')
@@ -81,5 +83,10 @@ const server=require('../server').listen(0,'127.0.0.1',async()=>{
     assert.deepEqual(errors,[])
     console.log('OK: 60 проверок ширины и основные пользовательские сценарии')
   }catch(err){console.error(err);process.exitCode=1}
-  finally{await browser?.close();server.close()}
+  finally{
+    await browser?.close()
+    server.close()
+    try{await db.pool.execute('DELETE FROM users WHERE email=?',[email])}
+    finally{await db.pool.end()}
+  }
 })
