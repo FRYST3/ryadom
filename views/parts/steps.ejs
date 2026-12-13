@@ -1,0 +1,5 @@
+<section class="block steps">
+<div class="heading"><% if(current==='/how'){ %><h1>Как это работает</h1><% }else{ %><h2>Как это работает</h2><a class="link" href="/how">О первой встрече <%- icon('right') %></a><% } %></div>
+<ol><% steps.forEach(([label,text],i)=>{ %>
+<li><span><%= i+1 %></span><h3><%= label %></h3><p><%= text %></p></li>
+<% }) %></ol></section>

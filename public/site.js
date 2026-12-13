@@ -115,3 +115,8 @@ restore()
 window.addEventListener('pageshow',restore)
 window.addEventListener('hashchange',restore)
 window.addEventListener('storage',restore)
+const reviews=$('.reviewList')
+if(reviews){
+  $('[data-next]').onclick=()=>reviews.append(reviews.firstElementChild)
+  $('[data-prev]').onclick=()=>reviews.prepend(reviews.lastElementChild)
+}

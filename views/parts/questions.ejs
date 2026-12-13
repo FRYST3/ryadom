@@ -1,0 +1,5 @@
+<section class="block questions">
+  <div><% if(current==='/faq'){ %><h1>Частые вопросы</h1><% }else{ %><h2>Частые вопросы</h2><a href="/faq" class="link">Все вопросы <%- icon('right') %></a><% } %></div>
+  <div><% faq.slice(0,current==='/faq'?faq.length:5).forEach(([q,a])=>{ %>
+  <details><summary><%= q %><%- icon('plus',24) %></summary><p><%= a %></p></details><% }) %></div>
+</section>

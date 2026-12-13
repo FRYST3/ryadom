@@ -1,0 +1,73 @@
+.block{margin-top:100px;scroll-margin-top:28px}
+.block:first-child{margin-top:48px}
+.subjects,.questions{display:grid;grid-template-columns:38% 1fr;gap:8%}
+.subjects{background:var(--sage);padding:5%;border-radius:var(--round)}
+.subjects p,.questions .link{margin:22px 0}
+.subjects h1,.questions h1{font-size:clamp(36px,3.8vw,52px)}
+.subjectLinks a{display:flex;align-items:center;justify-content:space-between;font-size:20px;gap:12px;padding:17px 0;border-bottom:1px solid #d2ded5}
+.subjectLinks a:first-child{padding-top:0}
+.subjectLinks a:hover,.reviewHead a:hover{color:var(--berry)}
+.subjectLinks small{display:block;color:#59635c;font-size:15px}
+.steps ol{list-style:none;padding:0;margin:38px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.steps li{position:relative}
+.steps li:not(:last-child):after{content:'';position:absolute;top:31px;left:90px;right:0;border-bottom:1px dashed #d0bdc4}
+.steps span{display:grid;place-items:center;width:68px;height:62px;border-radius:49% 51% 58% 42%;background:var(--blush);color:var(--berry);font:italic 500 34px Lora}
+.steps li:nth-child(2) span{background:var(--peach);transform:rotate(6deg)}
+.steps li:last-child span{background:var(--sage)}
+.steps h3{margin:22px 0 12px}
+.steps p,details p{color:var(--muted)}
+#reviews .fine{margin-top:8px}
+.reviewList{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:30px}
+.reviewList article{background:var(--blush);padding:30px;border-radius:var(--panel);display:flex;flex-direction:column}
+.reviewList article:nth-child(2){background:var(--peach)}
+.reviewList article:nth-child(3){background:var(--sage)}
+.reviewList article:nth-child(n+4){display:none}
+.reviewHead{display:flex;align-items:center;gap:15px}
+.reviewHead .portrait{width:54px;border-radius:50%;aspect-ratio:1}
+.reviewHead .portrait span{font-size:20px}
+.reviewHead a{font-weight:750}
+.reviewHead small{display:block;color:var(--muted)}
+.reviewList p{margin:22px 0}
+.reviewList .link{font-size:14px;align-self:start;margin-top:auto}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;padding:22px 0;display:flex;align-items:center;justify-content:space-between;font-size:19px;line-height:1.4;font-weight:700;letter-spacing:-.02em;gap:18px}
+details:first-child{border-top:1px solid var(--line)}
+summary::-webkit-details-marker{display:none}
+summary svg{color:var(--berry);transition:transform .2s}
+details[open] svg{transform:rotate(45deg)}
+details p{padding:0 36px 22px 0}
+.article{max-width:780px;margin-inline:auto;font-size:18px;line-height:1.75}
+.article h1{font-size:clamp(32px,4vw,54px);overflow-wrap:anywhere}
+.article h3,.article h2:not(:first-child){margin-top:36px}
+.article p,.article .btn{margin-top:18px}
+.article blockquote{margin:22px 0;padding:26px 30px;background:var(--blush);border-radius:var(--panel);font:italic 500 23px/1.48 Lora}
+.article ul{padding-left:22px}
+.article li::marker{color:var(--berry)}
+.article p a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){
+ .reviewList{grid-template-columns:repeat(2,1fr)}
+ .reviewList article:nth-child(n+3){display:none}
+ .subjects,.questions{gap:5%}
+ .steps ol{gap:20px}
+}
+@media(max-width:760px){
+ .block{margin-top:65px}.block:first-child{margin-top:24px}
+ .subjects,.questions,.steps ol{display:block}
+ .subjects{padding:28px 20px}
+ .subjectLinks,.questions>div:nth-child(2){margin-top:30px}
+ .subjectLinks a{font-size:18px;padding:13px 0}
+ .subjectLinks small{font-size:14px}
+ .steps ol{margin-top:26px}
+ .steps li{padding-left:62px;margin-bottom:25px}
+ .steps li:after{display:none}
+ .steps span{position:absolute;left:0;top:0;width:46px;height:44px;font-size:24px}
+ .steps h3{font-size:21px;margin:0 0 8px}
+ .questions .link{margin:12px 0 0}
+ summary{font-size:17px;padding:18px 0}
+ .article{font-size:16px}.article blockquote{font-size:20px;padding:20px}
+ .reviewList{grid-template-columns:1fr;margin-top:18px}
+ .reviewList article{padding:24px}
+ .reviewList article:nth-child(n+2){display:none}
+ #reviews h2{max-width:60%;font-size:26px}
+ #reviews .circle{width:39px;height:39px}
+}

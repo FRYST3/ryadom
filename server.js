@@ -9,7 +9,7 @@ app.set('views',path.join(__dirname,'views'))
 app.use(helmet({contentSecurityPolicy:{directives:{'upgrade-insecure-requests':null}},strictTransportSecurity:false,referrerPolicy:{policy:'no-referrer'}}))
 app.use(express.static(path.join(__dirname,'public'),{maxAge:'1h'}))
 app.use(express.urlencoded({extended:false,limit:'8kb'}))
-Object.assign(app.locals,{people,themes,reviews,icon:require('./icons'),
+Object.assign(app.locals,{people,themes,reviews,...require('./guide'),icon:require('./icons'),
   price:n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽',
   photo:p=>existsSync(path.join(__dirname,'public','photos',p.slug+'.jpg')),
   nav:[['/psychologists','Психологи'],['/services','С чем поможем'],['/how','Как это работает'],['/#reviews','Отзывы'],['/faq','Вопросы']]
@@ -25,6 +25,14 @@ const page=(view,title,props={})=>(req,res)=>res.render(view,{title,...props})
 app.get('/',page('home','Психолог онлайн — подбор специалиста'))
 app.get('/psychologists',page('catalog','Психологи онлайн'))
 app.get('/favorites',page('catalog','Избранное'))
+app.get('/services',page('guide','Темы консультаций'))
+app.get('/services/:id',(req,res,next)=>{
+  const theme=themes.find(t=>t.id===req.params.id)
+  if(!theme)return next()
+  res.render('guide',{title:theme.label+' — консультация психолога',theme,description:theme.description})
+})
+app.get('/how',page('guide','Как проходит онлайн-консультация'))
+app.get('/faq',page('guide','Частые вопросы'))
 app.get('/psychologists/:slug',(req,res,next)=>{
   const p=people.find(p=>p.slug===req.params.slug)
   if(!p) return next()

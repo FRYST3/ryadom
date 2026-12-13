@@ -1,0 +1,7 @@
+<section class="block subjects">
+<div><% if(current==='/'){ %><h2>С чем можно <em>обратиться</em></h2><% }else{ %><h1>С чем поможем</h1><% } %>
+<p>Иногда проще узнать себя в чужих словах. Выберите тему, чтобы прочитать примеры и найти психологов, которые с ней работают.</p>
+<a class="link" href="/psychologists">Смотреть все анкеты <%- icon('right') %></a></div>
+<div class="subjectLinks"><% themes.forEach(t=>{ %>
+<a href="/services/<%= t.id %>"><span><strong><%= t.label %></strong><small><%= t.title %></small></span><%- icon('out',22) %></a>
+<% }) %></div></section>
