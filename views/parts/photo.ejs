@@ -1,0 +1,1 @@
+<div class="portrait"><% if(photo(p)){ %><img src="/photos/<%= p.slug %>.jpg" alt="<%= p.name %>" width="480" height="480" loading="<%= lazy?'lazy':'eager' %>"><% }else{ %><span><%= p.initials %></span><% } %></div>

@@ -1,0 +1,46 @@
+<% const home=current==='/', favorites=current==='/favorites' %>
+<section class="listing" id="catalog" data-mode="<%= favorites?'favorites':home?'home':'all' %>">
+  <div class="heading">
+    <% if(home){ %><h2>Выберите психолога</h2><a class="link all" href="/psychologists">Все психологи <%- icon('right') %></a>
+    <% }else{ %><h1><%= title %></h1><% if(favorites){ %><a class="link" href="/psychologists">В каталог <%- icon('right') %></a><% } %><% } %>
+  </div>
+  <% if(favorites){ %><p class="muted">Список сохраняется в этом браузере.</p><% }else{ %>
+  <div class="filters">
+    <div class="topics"><button class="chip" data-topic="" aria-pressed="true">Все темы</button>
+    <% for(const t of themes){ %><button class="chip" data-topic="<%= t.id %>" aria-pressed="false"><%= t.label %></button><% } %></div>
+    <button class="chip extra" data-open><%- icon('filter',19) %>Фильтры<span hidden></span></button>
+  </div><% } %>
+  <div class="cards">
+    <% people.forEach((p,i)=>{ %>
+      <article class="card" data-id="<%= p.slug %>" data-topics="<%= p.topics.join(' ') %>" data-gender="<%= p.gender %>" data-price="<%= p.price %>" <%= (home&&i>3)||favorites?'hidden':'' %>>
+        <a href="/psychologists/<%= p.slug %>">
+          <%- include('photo',{p,lazy:i>3}) %>
+          <h3><%= p.name %></h3>
+          <div class="info"><%= p.role %> · <%= p.experience %> опыта</div>
+          <p><%= p.intro %></p>
+          <div class="cost"><strong><%= price(p.price) %> <small>/ сессия</small></strong><span class="circle"><%- icon('right') %></span></div>
+        </a>
+        <button class="circle save" data-save="<%= p.slug %>" aria-label="В избранное" aria-pressed="false"><%- icon('heart',20) %></button>
+      </article>
+    <% }) %>
+  </div>
+  <div class="empty" hidden><h3><%= favorites?'В избранном пока пусто':'Нет точного совпадения' %></h3>
+  <% if(favorites){ %><p>Нажмите на сердце рядом с фотографией, чтобы вернуться к анкете позже.</p><a class="btn" href="/psychologists">Посмотреть психологов</a>
+  <% }else{ %><p>Попробуйте расширить бюджет или выбрать другую тему.</p><button class="btn" data-reset>Сбросить фильтры</button><% } %></div>
+  <% if(home){ %><button class="btn light more" hidden>Показать ещё <%- icon('plus',18) %></button><% } %>
+</section>
+<dialog id="filters" aria-labelledby="filterTitle">
+  <form method="dialog">
+  <div class="heading"><h2 id="filterTitle">Подбор психолога</h2><button type="button" class="circle" aria-label="Закрыть" data-close><%- icon('close') %></button></div>
+  <label class="field">Что хочется обсудить?
+    <select name="topic"><option value="">Все темы</option><% for(const t of themes){ %><option value="<%= t.id %>"><%= t.label %></option><% } %></select>
+  </label>
+  <label class="field">Стоимость сессии
+    <select name="price"><option value="">Любая</option><% for(const limit of [3000,4000,5000,6500]){ %><option value="<%= limit %>">До <%= price(limit) %></option><% } %></select>
+  </label>
+  <label class="field">К кому хотите обратиться?
+    <select name="gender"><option value="">Без предпочтений</option><option value="f">К женщине</option><option value="m">К мужчине</option></select>
+  </label>
+  <div class="row"><button type="button" class="link" data-reset>Сбросить</button><button class="btn" type="submit">Показать психологов</button></div>
+  </form>
+</dialog>

@@ -1,0 +1,12 @@
+<%- include('parts/top') %>
+<a class="link back" href="/psychologists"><%- icon('left') %> Все психологи</a>
+<article class="profile">
+  <%- include('parts/photo',{p,lazy:false}) %>
+  <div><div class="heading"><h1><%= p.name %></h1><button class="circle" data-save="<%= p.slug %>" aria-pressed="false" aria-label="В избранное"><%- icon('heart') %></button></div>
+  <p class="muted"><%= p.role %> · Опыт <%= p.experience %></p>
+  <div class="row"><% themes.filter(t=>p.topics.includes(t.id)).forEach(t=>{ %><a class="chip" href="/services/<%= t.id %>"><%= t.label %></a><% }) %></div>
+  <p><%= p.intro %> <%= p.bio %></p>
+  <div class="row"><a class="btn" href="<%= p.url %>" target="_blank" rel="noopener noreferrer">Записаться на БрейнБилд <%- icon('out',18) %></a><strong><%= price(p.price) %> за сессию</strong></div>
+  <p class="muted fine">Данные из открытой анкеты на БрейнБилд. Уточните стоимость, длительность и свободное время на странице специалиста перед записью.</p></div>
+</article>
+<%- include('parts/end') %>

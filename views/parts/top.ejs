@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> — Рядом</title>
+<meta name="description" content="<%= description %>">
+<meta name="theme-color" content="#fffcf9">
+<% if(['/account','/login','/register','/favorites'].includes(current)){ %><meta name="robots" content="noindex"><% } %>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script></head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap bar">
+  <a class="brand" href="/"><img src="/icon.svg" alt="">Рядом</a>
+  <nav id="nav" aria-label="Основное меню"><% for(const [url,label] of nav){ %><a href="<%= url %>" <%= current===url?'aria-current=page':'' %>><%= label %></a><% } %></nav>
+  <div class="tools"><a class="bookmark" href="/favorites" aria-label="Избранное"><%- icon('heart',24) %></a>
+  <a class="btn light" href="<%= user?'/account':'/login' %>"><%- icon('user',19) %><%= user?'Кабинет':'Войти' %></a>
+  <button class="menu" aria-controls="nav" aria-label="Меню" aria-expanded="false"><%- icon('menu',26) %></button></div>
+</header><main id="main" class="wrap">
