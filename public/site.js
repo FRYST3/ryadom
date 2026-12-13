@@ -94,7 +94,11 @@ function apply(next){
 if(list){
   for(const b of $$('[data-topic]'))b.onclick=()=>apply({topic:b.dataset.topic})
   for(const b of $$('[data-open]'))b.onclick=()=>{
-    for(const key in active)form.elements[key].value=active[key]
+    for(const key in active){
+      const select=form.elements[key]
+      select.value=active[key]
+      select.dispatchEvent(new Event('change'))
+    }
     form.onchange()
     dialog.showModal()
   }

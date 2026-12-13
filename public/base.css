@@ -12,7 +12,10 @@ button,input,select{color:inherit;font:inherit}
 button,summary,select{cursor:pointer}
 button{background:none;border:0;padding:0}
 a,button,summary{transition:color .18s,background .18s,border-color .18s,transform .18s}
-:focus-visible{outline:3px solid #6c58ba;outline-offset:4px}
+:focus-visible{outline:none}
+a:focus-visible,summary:focus-visible,button.link:focus-visible{text-decoration:underline;text-decoration-color:var(--berry);text-decoration-thickness:2px;text-underline-offset:4px}
+.menu:focus-visible,.bookmark:focus-visible{color:var(--berry);background:var(--blush);border-radius:50%}
+.consent:focus-within a{color:var(--deep)}
 [hidden]{display:none!important}
 img{display:block;max-width:100%}
 svg{display:block;flex-shrink:0}
@@ -37,8 +40,22 @@ em{font:italic 500 1.04em/1.08 Lora,Georgia,serif;color:var(--berry);letter-spac
 .link:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
 .row{flex-wrap:wrap;justify-content:flex-start}
 .muted{color:var(--muted)}
-.field{display:grid;gap:8px;font-size:15px;font-weight:650}
-input:not([type=checkbox],[type=radio]),select{border:1px solid #d5ccce;border-radius:14px;width:100%;height:52px;padding:0 15px;background:white;font-size:16px;font-weight:500}
+.btn:focus-visible,.circle:focus-visible,.chip:focus-visible{border-color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep);text-decoration:none}
+.btn:not(.light):focus-visible,.chip[aria-pressed=true]:focus-visible{box-shadow:inset 0 0 0 2px white}
+.field{display:grid;gap:8px;font-size:15px;font-weight:650;min-width:0}
+input:not([type=checkbox],[type=radio]),select,.picker{border:1px solid #d5ccce;border-radius:14px;width:100%;height:52px;padding:0 15px;background:white;font-size:16px;font-weight:500;transition:border-color .15s}
+.field input:focus,.field select:focus,.picker:focus,.picker[aria-expanded=true]{outline:none;border-color:var(--berry)}
+.picker{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+.picker:hover:not(:focus,[aria-expanded=true]){border-color:#ad929c}
+.picker::after{content:'';width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .18s}
+.picker[aria-expanded=true]::after{transform:translateY(4px) rotate(225deg);border-color:var(--berry)}
+.choices{position:fixed;z-index:10;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:15px;background:white;padding:5px;box-shadow:0 7px 25px #42233a1a,0 1px 5px #42233a08;scrollbar-width:thin;scrollbar-color:#d5ccce transparent}
+.choices [role=option]{display:flex;align-items:center;justify-content:space-between;min-height:36px;padding:6px 10px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer}
+.choices [aria-selected=true]{font-weight:700;color:var(--deep);background:#fff1f4}
+.choices [aria-selected=true]::after{content:'';width:6px;height:12px;margin:0 7px 4px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.choices .active:not([aria-selected=true]){background:#f8f3f2}
+@media(pointer:coarse){.choices [role=option]{min-height:41px}}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight}.choices .active{color:HighlightText;background:Highlight}}
 ::selection{background:#ffcfda}
 @media(max-width:760px){:root{--round:22px;--gap:16px}.wrap{width:calc(100% - 36px)}.brand{font-size:29px}.brand img{width:39px}.chip{padding:0 16px;font-size:14px;min-height:41px}h2{font-size:30px}.btn{min-height:52px;padding:0 22px}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
