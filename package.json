@@ -11,7 +11,8 @@
     "prestart": "node scripts/photos.js",
     "test:browser": "node tests/browser.js",
     "db:local": "node scripts/local-mysql.js",
-    "demo:win": "node scripts/demo-win.js"
+    "demo:win": "node scripts/demo-win.js",
+    "tunnel": "node scripts/tunnel.js"
   },
   "type": "commonjs",
   "dependencies": {
