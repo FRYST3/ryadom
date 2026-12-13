@@ -112,3 +112,17 @@ footer p a{text-decoration:underline}
  .all{white-space:nowrap}
 }
 @media(max-width:380px){.bar .btn svg,.all svg{display:none}.bar .btn.light{padding:0 12px}.hero{padding-inline:12px}.listing h2{font-size:20px}.listing .heading .link{font-size:12px}}
+@media(min-width:1041px) and (max-height:850px){
+ .bar{height:78px}
+ .hero{min-height:clamp(340px,49vh,410px);padding-block:30px}
+ .hero h1{font-size:clamp(47px,min(4.5vw,7.3vh),60px)}
+ .hero p{margin:20px 0 25px;font-size:18px}
+ .hero>img{max-width:66vh;bottom:5%;right:5%}
+ .listing{margin-top:37px}.filters{margin:20px 0}
+}
+@media(min-width:761px) and (max-width:1040px){
+ .heroCopy{width:49%}
+ .hero>img{bottom:50%;transform:translateY(50%)}
+ .listing[data-mode=home] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){dialog form{padding:18px}dialog .row{flex-direction:column-reverse}dialog .btn{width:100%}}

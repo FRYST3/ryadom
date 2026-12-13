@@ -8,7 +8,7 @@
   <div class="filters">
     <div class="topics"><button class="chip" data-topic="" aria-pressed="true">Все темы</button>
     <% for(const t of themes){ %><button class="chip" data-topic="<%= t.id %>" aria-pressed="false"><%= t.label %></button><% } %></div>
-    <button class="chip extra" data-open><%- icon('filter',19) %>Фильтры<span hidden></span></button>
+    <button class="chip extra" data-open aria-label="Фильтры"><%- icon('filter',19) %>Фильтры<span hidden></span></button>
   </div><% } %>
   <div class="cards">
     <% people.forEach((p,i)=>{ %>

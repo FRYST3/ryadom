@@ -73,7 +73,13 @@ function render(){
   $('.empty').hidden=count>0
   if(more)more.hidden=count<=limit
   if(mode==='favorites')return
-  for(const b of $$('[data-topic]')) b.setAttribute('aria-pressed',active.topic===b.dataset.topic)
+  for(const b of $$('[data-topic]')){
+    b.setAttribute('aria-pressed',active.topic===b.dataset.topic)
+    if(active.topic===b.dataset.topic){
+      const strip=b.parentElement
+      strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2
+    }
+  }
   const badge=$('.extra span')
   badge.textContent=Number(!!active.price)+Number(!!active.gender)
   badge.hidden=badge.textContent==='0'
