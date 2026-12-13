@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "yelena_snow",
+    "name": "Елена Снеговая",
+    "gender": "f",
+    "experience": "7 лет",
+    "price": 5500,
+    "photoSource": "https://brainbild.com/media/photo/84dbdd53-85e5-4a3b-991a-5025c4e381ee-480.jpg"
+  },
+  {
+    "slug": "mitrich",
+    "name": "Дмитрий Ильин",
+    "gender": "m",
+    "experience": "10 лет",
+    "price": 5000,
+    "photoSource": "https://brainbild.com/media/photo/0c676357-35af-4b23-bbd0-807d298e1413-480.jpg"
+  },
+  {
+    "slug": "lyubov-ivannikova",
+    "name": "Любовь Иванникова",
+    "gender": "f",
+    "experience": "3 года",
+    "price": 3750,
+    "photoSource": "https://brainbild.com/media/photo/4e616bd1-3c59-4b29-bf5b-cb78ed69f2f2-480.jpg"
+  },
+  {
+    "slug": "aeternia",
+    "name": "Людмила Калачева",
+    "gender": "f",
+    "experience": "10 лет",
+    "price": 6250,
+    "photoSource": "https://brainbild.com/media/photo/ef22ade8-eab7-4f44-a161-1754ab19b0b9-480.jpg"
+  },
+  {
+    "slug": "vyacheslav-petrov",
+    "name": "Вячеслав Петров",
+    "gender": "m",
+    "experience": "15 лет",
+    "price": 3500,
+    "photoSource": "https://brainbild.com/media/photo/37ae6ca8-bdb7-4f9c-97c6-94911431d83d-480.jpg"
+  },
+  {
+    "slug": "nataliya-polozhiy",
+    "name": "Наталия Положий",
+    "gender": "f",
+    "experience": "5 лет",
+    "price": 2500,
+    "photoSource": "https://brainbild.com/media/photo/c6bdf9b4-522d-4254-bfcb-9b4204fd0b49-480.jpg"
+  },
+  {
+    "slug": "prasolovamargarita",
+    "name": "Маргарита Прасолова",
+    "gender": "f",
+    "experience": "5 лет",
+    "price": 3000,
+    "photoSource": "https://brainbild.com/media/photo/0a149da9-a5b7-40ea-a71c-047d06bdd11d-480.jpg"
+  },
+  {
+    "slug": "feodor_kuznetsov",
+    "name": "Фёдор Кузнецов",
+    "gender": "m",
+    "experience": "1 год",
+    "price": 2500,
+    "photoSource": "https://brainbild.com/media/photo/f4aeef85-434d-4ea8-a621-6d95c54e29ac-480.jpg"
+  },
+  {
+    "slug": "psy-1000297",
+    "name": "Юлия Шевченко",
+    "gender": "f",
+    "experience": "3 года",
+    "price": 5000,
+    "photoSource": "https://brainbild.com/media/photo/9449e84b-74ae-49d3-a111-3e914cb07a1c-480.jpg"
+  },
+  {
+    "slug": "olga_kuznetsova",
+    "name": "Ольга Кузнецова",
+    "gender": "f",
+    "experience": "15 лет",
+    "price": 5000,
+    "photoSource": "https://brainbild.com/media/photo/4a5f5928-8ac9-4fb2-bed0-d53b851ccf13-480.jpg"
+  },
+  {
+    "slug": "gusarov_psy",
+    "name": "Никита Гусаров",
+    "gender": "m",
+    "experience": "3 года",
+    "price": 2500,
+    "photoSource": "https://brainbild.com/media/photo/517322bb-4637-4718-8da8-4c16f5dbc57b-480.jpg"
+  },
+  {
+    "slug": "zaranova",
+    "name": "Евгения Зырянова",
+    "gender": "f",
+    "experience": "20 лет",
+    "price": 8750,
+    "photoSource": "https://brainbild.com/media/photo/d11e4612-e80b-4dc7-bd8c-eb7525c0880e-480.jpg"
+  }
+]
