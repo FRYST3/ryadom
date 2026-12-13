@@ -2,10 +2,15 @@
 <section class="account block">
   <div class="heading"><h1>Личный кабинет</h1><form action="/logout" method="post"><button class="btn light">Выйти</button></form></div>
   <div class="identity"><span class="avatar"><%= [...user.name][0].toUpperCase() %></span><div><h3><%= user.name %></h3><p class="muted"><%= user.email %></p></div></div>
+  <% if(bookingStatus==='success'){ %><p class="accountNotice" role="status">Время сохранено. Подтвердите его со специалистом перед встречей.</p><% }else if(bookingStatus==='cancelled'){ %><p class="accountNotice" role="status">Сохранённое время удалено.</p><% }else if(bookingStatus==='missing'){ %><p class="accountNotice" role="status">Это время уже удалено или недоступно.</p><% } %>
+  <section class="myBookings"><div class="heading"><div><p class="eyebrow">Ваш кабинет</p><h2>Выбранное время</h2></div><a class="link" href="/psychologists">Найти психолога <%- icon('right') %></a></div>
+    <% if(bookings.length){ %><div class="bookingCards"><% bookings.forEach(b=>{ %><article class="bookingCard"><div><span class="eyebrow">Выбранное время</span><h3><a href="/psychologists/<%= b.slug %>"><%= b.name %></a></h3><p><%- icon('calendar',18) %><%= formatMinsk(b.startsAt) %></p><p class="muted"><%= price(b.price) %> · 50 минут</p><p class="muted fine">Подтвердите время напрямую со специалистом.</p></div><form method="post" action="/booking/<%= b.slug %>/cancel/<%= b.id %>"><button class="btn light" type="submit">Удалить время</button></form></article><% }) %></div>
+    <% }else{ %><div class="bookingEmpty"><h3>Здесь появятся выбранные интервалы</h3><p class="muted">Откройте анкету психолога и выберите подходящее время.</p><a class="btn" href="/psychologists">Посмотреть специалистов <%- icon('right') %></a></div><% } %>
+  </section>
   <div class="dashboard">
-    <div><%- icon('calendar',29) %><h3>Мои встречи</h3><p>Если вы уже записались, проверьте дату и время в кабинете БрейнБилд.</p><a class="link" href="/psychologists">Выбрать психолога <%- icon('right') %></a></div>
+    <div><%- icon('calendar',29) %><h3>Мои встречи</h3><p>Заявки на выбранное время сохраняются выше в этом кабинете.</p><a class="link" href="/psychologists">Выбрать психолога <%- icon('right') %></a></div>
     <div><%- icon('heart',29) %><h3>Избранное</h3><p>Анкеты, которые вы сохранили в этом браузере.</p><a class="link" href="/favorites">Открыть список <%- icon('right') %></a></div>
-    <div><%- icon('video',29) %><h3>Видеовстречи</h3><p>Ссылки на звонки приходят на той площадке, где вы договорились о встрече.</p><a class="link" href="/how">Как подготовиться <%- icon('right') %></a></div>
+    <div><%- icon('video',29) %><h3>Видеовстречи</h3><p>Договоритесь о формате и способе связи напрямую со специалистом.</p><a class="link" href="/how">Как подготовиться <%- icon('right') %></a></div>
   </div>
 </section>
 <%- include('parts/end') %>

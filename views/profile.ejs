@@ -1,12 +1,24 @@
 <%- include('parts/top') %>
 <a class="link back" href="/psychologists"><%- icon('left') %> Все психологи</a>
-<article class="profile">
-  <%- include('parts/photo',{p,lazy:false}) %>
-  <div><div class="heading"><h1><%= p.name %></h1><button class="circle" data-save="<%= p.slug %>" aria-pressed="false" aria-label="В избранное"><%- icon('heart') %></button></div>
-  <p class="muted"><%= p.role %> · Опыт <%= p.experience %></p>
-  <div class="row"><% themes.filter(t=>p.topics.includes(t.id)).forEach(t=>{ %><a class="chip" href="/services/<%= t.id %>"><%= t.label %></a><% }) %></div>
-  <p><%= p.intro %> <%= p.bio %></p>
-  <div class="row"><a class="btn" href="<%= p.url %>" target="_blank" rel="noopener noreferrer">Записаться на БрейнБилд <%- icon('out',18) %></a><strong><%= price(p.price) %> за сессию</strong></div>
-  <p class="muted fine">Кнопка откроет анкету на БрейнБилд. Там можно уточнить цену и выбрать время встречи.</p></div>
-</article>
+<section class="profileHero">
+  <div class="profilePortrait"><%- include('parts/photo',{p,lazy:false}) %><button class="circle" data-save="<%= p.slug %>" aria-pressed="false" aria-label="В избранное"><%- icon('heart') %></button></div>
+  <div class="profileIntro">
+    <div class="heading"><div><p class="eyebrow">Психолог онлайн</p><h1><%= p.name %></h1></div></div>
+    <p class="muted"><%= p.role %> · Опыт <%= p.experience %> · <%= p.city %></p>
+    <div class="profileFacts"><span><%- icon('check',17) %> Онлайн-консультации</span><% if(p.reviewsCount){ %><span>Отзывы в профиле · <%= p.reviewsCount %></span><% } %></div>
+    <div class="row profileChips"><% themes.filter(t=>p.topics.includes(t.id)).forEach(t=>{ %><a class="chip" href="/services/<%= t.id %>"><%= t.label %></a><% }) %></div>
+    <p class="profileSummary"><%= p.intro %></p>
+    <div class="profileAction"><a class="btn" href="/booking/<%= p.slug %>">Выбрать время <%- icon('right') %></a><strong><%= price(p.price) %> <span>за встречу · 50 минут</span></strong></div>
+    <p class="muted fine">Выбранное время сохранится в личном кабинете. Перед встречей согласуйте дату со специалистом.</p>
+  </div>
+</section>
+<div class="profileDetails">
+  <div class="profileMain">
+    <section class="profileCard"><p class="eyebrow">Запросы</p><h2>С чем можно обратиться</h2><p>Темы, указанные в анкете специалиста. На встрече можно сосредоточиться на одной из них или обсудить свой вопрос.</p>
+      <div class="row profileChips"><% themes.filter(t=>p.topics.includes(t.id)).forEach(t=>{ %><a class="chip" href="/services/<%= t.id %>"><%= t.label %></a><% }) %></div>
+    </section>
+    <section class="profileCard"><p class="eyebrow">Подход</p><h2>О психологе</h2><p><%= p.bio %></p><p class="muted fine">Перед встречей можно задать специалисту вопросы о формате и стоимости.</p></section>
+  </div>
+  <aside class="profileSide"><p class="eyebrow">Запись</p><h3>Выберите время</h3><p>Сохранённый интервал появится в личном кабинете. Дату встречи подтвердите со специалистом.</p><div class="profilePrice"><strong><%= price(p.price) %></strong><span>за встречу · 50 минут</span></div><a class="btn" href="/booking/<%= p.slug %>">Выбрать время <%- icon('right') %></a></aside>
+</div>
 <%- include('parts/end') %>

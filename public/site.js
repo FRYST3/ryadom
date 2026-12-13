@@ -125,6 +125,29 @@ restore()
 window.addEventListener('pageshow',restore)
 window.addEventListener('hashchange',restore)
 window.addEventListener('storage',restore)
+const booking=$('[data-booking]')
+if(booking){
+  const dateInput=booking.elements.startsAt
+  let selectedDay=booking.querySelector('[data-day][aria-pressed=true]')?.dataset.day||''
+  const update=()=>{
+    const time=booking.querySelector('.timeOption[aria-pressed=true]')?.dataset.time||''
+    dateInput.value=selectedDay&&time?selectedDay+'T'+time:''
+    const submit=booking.querySelector('[type=submit]')
+    if(submit)submit.disabled=!dateInput.value
+  }
+  for(const button of booking.querySelectorAll('[data-day]'))button.onclick=()=>{
+    selectedDay=button.dataset.day
+    booking.querySelectorAll('[data-day]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+    booking.querySelectorAll('[data-day-group]').forEach(group=>group.hidden=group.dataset.dayGroup!==selectedDay)
+    booking.querySelectorAll('.timeOption').forEach(item=>item.setAttribute('aria-pressed','false'))
+    update()
+  }
+  for(const button of booking.querySelectorAll('.timeOption'))button.onclick=()=>{
+    booking.querySelectorAll('.timeOption').forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
+    update()
+  }
+  update()
+}
 const reviews=$('.reviewList')
 if(reviews){
   $('[data-next]').onclick=()=>reviews.append(reviews.firstElementChild)

@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="/base.css?v=2"><link rel="stylesheet" href="/site.css?v=2">
 <link rel="stylesheet" href="/guide.css?v=3">
 <% if(['/account','/login','/register'].includes(current)){ %><link rel="stylesheet" href="/account.css"><% } %>
+<% if(current.startsWith('/psychologists/')&&!['/psychologists'].includes(current)){ %><link rel="stylesheet" href="/profile.css"><% } %>
+<% if(current.startsWith('/booking/')){ %><link rel="stylesheet" href="/booking.css"><% } %>
 <script src="/dropdown.js" defer></script>
 <script src="/site.js?v=2" defer></script></head><body>
 <a class="skip" href="#main">К содержанию</a>

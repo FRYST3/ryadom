@@ -8,14 +8,6 @@
     "photoSource": "https://brainbild.com/media/photo/84dbdd53-85e5-4a3b-991a-5025c4e381ee-480.jpg"
   },
   {
-    "slug": "mitrich",
-    "name": "Дмитрий Ильин",
-    "gender": "m",
-    "experience": "10 лет",
-    "price": 5000,
-    "photoSource": "https://brainbild.com/media/photo/0c676357-35af-4b23-bbd0-807d298e1413-480.jpg"
-  },
-  {
     "slug": "lyubov-ivannikova",
     "name": "Любовь Иванникова",
     "gender": "f",

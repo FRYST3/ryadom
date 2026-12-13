@@ -23,13 +23,15 @@ module.exports=function auth(app){
     next()
   })
   const title=req=>req.path==='/register'?'Регистрация':'Вход'
+  const safeNext=value=>typeof value==='string'&&/^\/booking\/[a-z0-9-]+$/.test(value)?value:'/account'
   const form=(req,res,error='',status=200)=>{
     const {email,name}=req.body||{}
-    res.status(status).render('auth',{title:title(req),error,email:typeof email==='string'?email:'',name:typeof name==='string'?name:''})
+    const next=safeNext(req.body?.next||req.query.next)
+    res.status(status).render('auth',{title:title(req),error,email:typeof email==='string'?email:'',name:typeof name==='string'?name:'',next})
   }
   const limits=rateLimit({windowMs:15*60*1000,limit:18,standardHeaders:'draft-8',legacyHeaders:false,
     handler:(req,res)=>form(req,res,'Слишком много попыток. Попробуйте через 15 минут.',429)})
-  app.get(['/login','/register'],(req,res)=>res.locals.user?res.redirect('/account'):form(req,res))
+  app.get(['/login','/register'],(req,res)=>res.locals.user?res.redirect(303,safeNext(req.query.next)):form(req,res))
   app.post(['/login','/register'],limits,async(req,res)=>{
     if(res.locals.user)return res.redirect(303,'/account')
     const body=req.body||{}
@@ -60,14 +62,16 @@ module.exports=function auth(app){
       if(registering&&error.code==='ER_DUP_ENTRY')return fail('Этот адрес уже зарегистрирован. Попробуйте войти.',409)
       throw error
     }
-    res.cookie('ryadom',token,{...cookie,maxAge:ttl}).redirect(303,'/account')
+    res.cookie('ryadom',token,{...cookie,maxAge:ttl}).redirect(303,safeNext(body.next))
   })
   app.post('/logout',async(req,res)=>{
     await db.logout(req.sessionKey)
     res.clearCookie('ryadom',cookie).redirect(303,'/')
   })
-  app.get('/account',(req,res)=>{
+  app.get('/account',async(req,res)=>{
     if(!res.locals.user)return res.redirect('/login')
-    res.render('account',{title:'Личный кабинет'})
+    const bookings=await db.bookingsForUser(res.locals.user.id)
+    const {formatMinsk}=require('./booking')
+    res.render('account',{title:'Личный кабинет',bookings,formatMinsk,bookingStatus:req.query.booking})
   })
 }

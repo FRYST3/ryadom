@@ -15,3 +15,16 @@ CREATE TABLE IF NOT EXISTS sessions (
   INDEX session_expiry (expires),
   CONSTRAINT session_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  psychologist_slug VARCHAR(80) CHARACTER SET ascii NOT NULL,
+  psychologist_name VARCHAR(100) NOT NULL,
+  session_price INT UNSIGNED NOT NULL,
+  starts_at DATETIME NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_slot (psychologist_slug, starts_at),
+  INDEX booking_user_date (user_id, starts_at),
+  CONSTRAINT booking_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

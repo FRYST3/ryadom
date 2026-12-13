@@ -17,4 +17,19 @@
 .dashboard h3{margin:22px 0 9px}
 .dashboard p{margin-bottom:20px;color:var(--muted)}
 .dashboard a{margin-top:auto}
+.accountNotice{margin:0 0 20px;padding:15px 18px;background:var(--sage);border-radius:13px;color:#496450}
+.myBookings{margin:42px 0 48px}
+.myBookings>.heading{align-items:end;margin-bottom:20px}
+.myBookings .heading h2{font-size:clamp(27px,3vw,38px);margin-top:8px}
+.bookingCards{display:grid;gap:13px}
+.bookingCard{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:23px 25px;border:1px solid var(--line);border-radius:var(--panel);background:#fff}
+.bookingCard h3{font-size:20px;margin-top:6px}
+.bookingCard h3 a:hover{color:var(--berry)}
+.bookingCard p{display:flex;align-items:center;gap:8px;margin-top:8px}
+.bookingCard p svg{color:var(--berry)}
+.bookingCard .fine{font-size:12px}
+.bookingCard form{flex-shrink:0}
+.bookingEmpty{padding:32px;background:var(--sage);border-radius:var(--panel)}
+.bookingEmpty h3{font-size:20px}.bookingEmpty p{margin:8px 0 20px}
 @media(max-width:850px){.auth,.dashboard{grid-template-columns:1fr}.auth{max-width:500px;margin:18px auto}.art{display:none}.formPanel,.identity{padding:24px}.avatar{width:45px;height:45px;font-size:25px}.identity{padding:18px;gap:12px}}
+@media(max-width:650px){.myBookings{margin:32px 0 40px}.myBookings>.heading{align-items:flex-start;flex-direction:column;gap:14px}.bookingCard{align-items:flex-start;flex-direction:column;padding:20px}.bookingCard form,.bookingCard .btn{width:100%}}

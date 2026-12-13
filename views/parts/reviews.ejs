@@ -1,10 +1,10 @@
 <section class="block" id="reviews">
 <div class="heading"><h2>Отзывы о психологах</h2>
 <div class="row"><button class="circle" aria-label="Предыдущий отзыв" data-prev><%- icon('left') %></button><button class="circle" aria-label="Следующий отзыв" data-next><%- icon('right') %></button></div></div>
-<p class="muted fine">Отзывы с БрейнБилд в сокращённом пересказе</p>
+<p class="muted fine">Короткие пересказы отзывов из открытых анкет</p>
 <div class="reviewList" aria-live="polite">
 <% reviews.forEach(({person:p,date,body})=>{ %><article>
   <div class="reviewHead"><%- include('photo',{p,lazy:true}) %><div><a href="/psychologists/<%= p.slug %>"><%= p.name %></a><small><%= date %></small></div></div>
   <p><%= body %></p>
-  <a class="link" href="<%= p.url %>" target="_blank" rel="noopener noreferrer">Отзывы в анкете <%- icon('out',16) %></a>
+  <a class="link" href="/psychologists/<%= p.slug %>">Анкета специалиста <%- icon('right',16) %></a>
 </article><% }) %></div></section>

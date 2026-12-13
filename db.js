@@ -36,12 +36,36 @@ async function findUser(email){
 }
 async function sessionUser(token){
   const [rows]=await pool.execute(
-    'SELECT u.name,u.email FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>?',
+  'SELECT u.id,u.name,u.email FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires>?',
     [token,Date.now()])
   return rows[0]||null
 }
 async function logout(token){
   if(token)await pool.execute('DELETE FROM sessions WHERE token_hash=?',[token])
+}
+async function bookedSlots(slug){
+  const [rows]=await pool.execute(
+    "SELECT DATE_FORMAT(starts_at,'%Y-%m-%d %H:%i') AS startsAt FROM bookings WHERE psychologist_slug=?",
+    [slug])
+  return rows.map(row=>row.startsAt)
+}
+async function createBooking({userId,person,startsAt}){
+  const [result]=await pool.execute(
+    'INSERT INTO bookings(user_id,psychologist_slug,psychologist_name,session_price,starts_at) VALUES(?,?,?,?,?)',
+    [userId,person.slug,person.name,person.price,startsAt.replace('T',' ')])
+  return result.insertId
+}
+async function bookingsForUser(userId){
+  const [rows]=await pool.execute(
+    "SELECT id,psychologist_slug AS slug,psychologist_name AS name,session_price AS price,DATE_FORMAT(starts_at,'%Y-%m-%d %H:%i') AS startsAt FROM bookings WHERE user_id=? ORDER BY starts_at DESC",
+    [userId])
+  return rows
+}
+async function cancelBooking(userId,id){
+  const [result]=await pool.execute(
+    'DELETE FROM bookings WHERE id=? AND user_id=?',
+    [id,userId])
+  return result.affectedRows>0
 }
 // A failed session insert must not leave a half-finished registration.
 async function startSession({newUser,userId,previous,token,expires}){
@@ -61,4 +85,4 @@ async function startSession({newUser,userId,previous,token,expires}){
     throw error
   }finally{connection.release()}
 }
-module.exports={pool,init,cleanup,findUser,sessionUser,logout,startSession}
+module.exports={pool,init,cleanup,findUser,sessionUser,logout,startSession,bookedSlots,createBooking,bookingsForUser,cancelBooking}

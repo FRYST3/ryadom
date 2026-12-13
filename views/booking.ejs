@@ -1,0 +1,20 @@
+<%- include('parts/top') %>
+<a class="link back" href="/psychologists/<%= p.slug %>"><%- icon('left') %> К анкете специалиста</a>
+<section class="bookingLayout">
+  <div class="bookingMain">
+    <p class="eyebrow">Онлайн-консультация</p><h1>Выберите время</h1>
+    <p class="muted bookingLead">Укажите день и время, которые вам подходят. Часовой пояс — Минск (UTC+3).</p>
+    <% if(error){ %><p role="alert"><%= error %></p><% } %>
+    <% if(days.length){ %>
+    <form class="bookingForm" method="post" action="/booking/<%= p.slug %>" data-booking>
+      <fieldset><legend>Ближайшие дни</legend><div class="dayOptions"><% days.forEach((day,index)=>{ %><button type="button" class="dayOption" data-day="<%= day.value %>" aria-pressed="<%= index===0?'true':'false' %>"><strong><%= day.weekday %></strong><span><%= day.label %></span></button><% }) %></div></fieldset>
+      <fieldset><legend>Свободное время</legend><div class="timeOptions"><% days.forEach((day,index)=>{ %><div class="timeGroup" data-day-group="<%= day.value %>" <%= index===0?'':'hidden' %>><% day.slots.forEach((time,i)=>{ %><button type="button" class="timeOption" data-time="<%= time %>" aria-pressed="false"><%= time %></button><% }) %></div><% }) %></div></fieldset>
+      <input type="hidden" name="startsAt" required>
+      <% if(user){ %><button class="btn bookingSubmit" type="submit" disabled>Сохранить время <%- icon('right') %></button><% }else{ %><a class="btn bookingSubmit" href="/login?next=<%= encodeURIComponent('/booking/'+p.slug) %>">Войти, чтобы сохранить <%- icon('right') %></a><p class="muted fine">Войдите или создайте аккаунт, чтобы сохранить выбранное время.</p><% } %>
+    </form>
+    <% }else{ %><div class="emptySlots"><h2>Свободного времени пока нет</h2><p>Загляните в анкету позже или выберите другого специалиста.</p><a class="btn light" href="/psychologists">Все психологи</a></div><% } %>
+    <p class="bookingNotice">Выбранный интервал сохранится в личном кабинете. До подтверждения времени специалистом встреча не назначена.</p>
+  </div>
+  <aside class="bookingPerson"><%- include('parts/photo',{p,lazy:false}) %><div><span class="eyebrow">Ваш специалист</span><h2><%= p.name %></h2><p class="muted"><%= p.role %> · <%= p.experience %></p><div class="bookingPrice"><strong><%= price(p.price) %></strong><span>50 минут</span></div><a class="link" href="/psychologists/<%= p.slug %>">Вернуться к анкете <%- icon('right') %></a></div></aside>
+</section>
+<%- include('parts/end') %>

@@ -16,7 +16,7 @@ const server=require('../server').listen(0,'127.0.0.1',async()=>{
     page.on('pageerror',err=>errors.push(err.message))
     for(const width of [320,390,768,1024,1280,1440]){
       await page.setViewportSize({width,height:850})
-      for(const path of ['/','/login','/register','/psychologists','/psychologists/mitrich','/services','/how','/privacy','/faq','/favorites']){
+      for(const path of ['/','/login','/register','/psychologists','/psychologists/lyubov-ivannikova','/booking/lyubov-ivannikova','/services','/how','/privacy','/faq','/favorites']){
         await page.goto(path)
         await page.evaluate(()=>document.fonts.ready)
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Горизонтальная прокрутка '+path+' '+width)
@@ -78,6 +78,16 @@ const server=require('../server').listen(0,'127.0.0.1',async()=>{
     await page.waitForURL('**/account')
     await page.reload()
     assert.ok(await page.locator('.identity').isVisible())
+    await page.goto('/booking/lyubov-ivannikova')
+    await page.locator('.dayOption').first().click()
+    await page.locator('.timeOption:visible').first().click()
+    assert.ok(await page.locator('[name=startsAt]').inputValue())
+    await page.click('[data-booking] [type=submit]')
+    await page.waitForURL('**/account?booking=success')
+    assert.ok(await page.locator('.bookingCard').isVisible())
+    await page.click('.bookingCard button[type=submit]')
+    await page.waitForURL('**/account?booking=cancelled')
+    assert.ok(await page.locator('.bookingEmpty').isVisible())
     await page.click('form[action="/logout"] button')
     await page.waitForURL(baseURL+'/')
     assert.deepEqual(errors,[])

@@ -1,0 +1,25 @@
+.bookingLayout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(285px,.7fr);gap:clamp(28px,6vw,84px);align-items:start;margin:7px auto 0;max-width:1120px}
+.bookingMain h1{font-size:clamp(38px,4.2vw,56px);margin-top:9px}
+.bookingLead{margin-top:14px}
+.bookingForm{margin-top:34px}
+.bookingForm fieldset{padding:0;border:0;margin:0 0 30px;min-width:0}
+.bookingForm legend{font-size:17px;font-weight:750;margin-bottom:14px}
+.dayOptions{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.dayOption{min-width:88px;min-height:78px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:11px 14px;display:grid;align-content:center;gap:2px;text-align:center}
+.dayOption strong{text-transform:capitalize;font-size:14px}.dayOption span{color:var(--muted);font-size:14px}
+.dayOption[aria-pressed=true]{background:var(--blush);border-color:var(--berry);color:var(--deep)}
+.dayOption:hover,.timeOption:hover{border-color:var(--berry)}
+.timeGroup{display:flex;gap:10px;flex-wrap:wrap}
+.timeOption{min-width:88px;min-height:48px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:white;font-weight:650}
+.timeOption[aria-pressed=true]{color:white;background:var(--berry);border-color:var(--berry)}
+.bookingSubmit{margin-top:3px}.bookingSubmit:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.bookingNotice{margin-top:23px;padding:16px 18px;background:var(--sage);border-radius:14px;color:#526357;font-size:13px;line-height:1.6}
+.bookingPerson{position:sticky;top:25px;padding:19px;border:1px solid var(--line);border-radius:var(--round);background:white}
+.bookingPerson>.portrait{aspect-ratio:1.3;border-radius:18px;margin-bottom:18px}
+.bookingPerson h2{font-size:25px;margin-top:8px}.bookingPerson .muted{font-size:14px;margin-top:5px}
+.bookingPrice{display:flex;align-items:baseline;justify-content:space-between;margin:19px 0;padding-top:15px;border-top:1px solid var(--line)}
+.bookingPrice strong{font-size:23px}.bookingPrice span{color:var(--muted);font-size:13px}
+.bookingPerson .link{font-size:14px}
+.emptySlots{padding:25px;background:var(--blush);border-radius:var(--panel)}.emptySlots h2{font-size:24px}.emptySlots p{margin:10px 0 20px;color:var(--muted)}
+.bookingMain [role=alert]{margin-top:22px}
+@media(max-width:760px){.bookingLayout{display:flex;flex-direction:column-reverse;gap:26px}.bookingPerson{position:static;display:grid;grid-template-columns:112px 1fr;gap:16px;width:100%;padding:14px;align-items:center}.bookingPerson>.portrait{aspect-ratio:1;margin:0}.bookingPerson h2{font-size:20px}.bookingPrice{margin:12px 0;padding-top:10px}.bookingPerson .link{font-size:13px}.bookingMain{width:100%}.bookingForm{margin-top:26px}.dayOptions{margin-right:-18px;padding-right:18px}.dayOption{min-width:78px}.bookingSubmit{width:100%;justify-content:space-between}}
