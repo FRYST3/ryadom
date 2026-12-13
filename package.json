@@ -10,7 +10,8 @@
     "photos": "node scripts/photos.js",
     "prestart": "node scripts/photos.js",
     "test:browser": "node tests/browser.js",
-    "db:local": "node scripts/local-mysql.js"
+    "db:local": "node scripts/local-mysql.js",
+    "demo:win": "node scripts/demo-win.js"
   },
   "type": "commonjs",
   "dependencies": {
