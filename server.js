@@ -34,6 +34,8 @@ app.get('/services/:id',(req,res,next)=>{
 })
 app.get('/how',page('guide','Как проходит онлайн-консультация'))
 app.get('/faq',page('guide','Частые вопросы'))
+app.get('/privacy',page('legal','Политика конфиденциальности'))
+app.get('/terms',page('legal','Пользовательское соглашение'))
 app.get('/psychologists/:slug',(req,res,next)=>{
   const p=people.find(p=>p.slug===req.params.slug)
   if(!p) return next()
