@@ -7,6 +7,6 @@
   <div class="row"><% themes.filter(t=>p.topics.includes(t.id)).forEach(t=>{ %><a class="chip" href="/services/<%= t.id %>"><%= t.label %></a><% }) %></div>
   <p><%= p.intro %> <%= p.bio %></p>
   <div class="row"><a class="btn" href="<%= p.url %>" target="_blank" rel="noopener noreferrer">Записаться на БрейнБилд <%- icon('out',18) %></a><strong><%= price(p.price) %> за сессию</strong></div>
-  <p class="muted fine">Данные из открытой анкеты на БрейнБилд. Уточните стоимость, длительность и свободное время на странице специалиста перед записью.</p></div>
+  <p class="muted fine">Кнопка откроет анкету на БрейнБилд. Там можно уточнить цену и выбрать время встречи.</p></div>
 </article>
 <%- include('parts/end') %>

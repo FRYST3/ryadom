@@ -4,7 +4,7 @@
   <div class="art"><img src="/hero.webp" alt=""></div>
   <div class="formPanel">
     <h1><%= title %></h1>
-    <p><%= reg?'Уже есть аккаунт?':'Впервые в Рядом?' %> <a class="link" href="<%= reg?'/login':'/register' %>"><%= reg?'Войти':'Зарегистрироваться' %></a></p>
+    <p><%= reg?'Уже есть аккаунт?':'Нет аккаунта?' %> <a class="link" href="<%= reg?'/login':'/register' %>"><%= reg?'Войти':'Зарегистрироваться' %></a></p>
     <form method="post" action="<%= current %>">
       <% if(error){ %><p role="alert"><%= error %></p><% } %>
       <% if(reg){ %><label class="field">Как к вам обращаться?<input name="name" autocomplete="given-name" placeholder="Имя или псевдоним" maxlength="60" required value="<%= name %>"></label><% } %>

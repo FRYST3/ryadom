@@ -13,8 +13,20 @@
 <% }else if(current==='/faq'){ %><%- include('parts/questions') %>
 <% }else{ %>
 <a class="link back" href="/services"><%- icon('left') %> Все темы</a>
+<% const matches=people.filter(p=>p.topics.includes(theme.id)).sort((a,b)=>a.price-b.price) %>
+<div class="topicLayout">
 <article class="article topicPage"><h1><%= theme.label %></h1><h2><%= theme.title %></h2>
 <p><%= theme.description %></p><h3>Как начать разговор</h3><blockquote>«<%= theme.example %>»</blockquote>
-<a class="btn" href="/psychologists#topic=<%= theme.id %>">Смотреть психологов <%- icon('right') %></a></article>
+<a class="btn" href="/psychologists#topic=<%= theme.id %>">Все анкеты по теме (<%= matches.length %>) <%- icon('right') %></a></article>
+<aside class="topicPeople">
+  <h3>С кем поговорить</h3>
+  <% matches.slice(0,3).forEach(p=>{ %>
+  <a href="/psychologists/<%= p.slug %>">
+    <%- include('parts/photo',{p,lazy:false}) %>
+    <span><strong><%= p.name %></strong><small><%= price(p.price) %> за встречу</small></span><%- icon('right',18) %>
+  </a>
+  <% }) %>
+</aside>
+</div>
 <% } %>
 <%- include('parts/end') %>

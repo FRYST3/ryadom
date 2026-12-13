@@ -24,7 +24,7 @@
       </article>
     <% }) %>
   </div>
-  <div class="empty" hidden><h3><%= favorites?'В избранном пока пусто':'Нет точного совпадения' %></h3>
+  <div class="empty" hidden><h3><%= favorites?'Здесь будут сохранённые анкеты':'По этим условиям никого не нашли' %></h3>
   <% if(favorites){ %><p>Нажмите на сердце рядом с фотографией, чтобы вернуться к анкете позже.</p><a class="btn" href="/psychologists">Посмотреть психологов</a>
   <% }else{ %><p>Попробуйте расширить бюджет или выбрать другую тему.</p><button class="btn" data-reset>Сбросить фильтры</button><% } %></div>
   <% if(home){ %><button class="btn light more" hidden>Показать ещё <%- icon('plus',18) %></button><% } %>
